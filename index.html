@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>API Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+            background: #f4f4f4;
+        }
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background: #007BFF;
+            color: white;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+        }
+        img {
+            max-width: 300px;
+            border-radius: 10px;
+            margin-top: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+<h1>Random Dog Generator</h1>
+<p>Click the button to fetch a random dog photo from a public API.</p>
+<button onclick="getDog()">Get Random Dog</button>
+
+<div id="result"></div>
+
+<script>
+    async function getDog() {
+        const resultDiv = document.getElementById("result");
+        resultDiv.innerHTML = "Loading... 🐶";
+
+        try {
+            const res = await fetch("https://dog.ceo/api/breeds/image/random");
+            if (!res.ok) throw new Error("API request failed: " + res.status);
+            const data = await res.json();
+
+            resultDiv.innerHTML = `
+          <p>Here's a dog for you:</p>
+          <img src="${data.message}" alt="Random Dog">
+        `;
+        } catch (err) {
+            resultDiv.innerHTML = `<p style="color:red;">Error: ${err.message}</p>`;
+        }
+    }
+</script>
+</body>
+</html>
